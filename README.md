@@ -6,18 +6,18 @@ Live: https://theraghavraman.github.io/sandbox/
 
 ## The tools
 
-- **Steganography Studio** (`index.html`): PNG LSB hiding, with an optional key and AES-GCM. Also appended payloads, zero-width and variation-selector text, an LSB analyser (bit planes, RS and chi-square tests), WAV LSB, a hidden-data hunter, Shamir secret sharing and visible watermarks.
-- **Secure file share** (inside the studio above): encrypts any file into a `.rfsafe` package (AES-GCM, PBKDF2). See below.
-- **Cryptography Lab**: AES, PBKDF2/HKDF/scrypt, RSA/ECDSA/Ed25519, hashes, TOTP, JWT and X.509 inspectors, plus classical ciphers.
-- **Digital Forensics**: file signatures, entropy, hashes, a hex viewer, strings, file carving and IOC extraction.
-- **Image Forensics**: error-level analysis, a noise map, copy-move detection, SSIM/PSNR.
-- **File Format Explorer**: decoders for PNG, JPEG, GIF, ZIP, PDF, WAV, MP4, ELF, PE and SQLite.
-- **Protocol & Packet Lab**: reads PCAP/PCAPNG, dissects packets, follows TCP streams.
-- **Error Correction**: Hamming, Reed–Solomon, convolutional/Viterbi, with noise simulation.
-- **Entropy & Information**, **Audio Signal**, **Visual Encoding** (QR, barcodes), **Binary Diff**, **Data Sonification** and **Robustness Testing** studios.
-- **RedmarkShare**: peer-to-peer file sharing over WebTorrent, with a magnet link and QR code.
-- **OSINT Studio**, **Web Scraping Studio**, **Open Library** and **Open Source Locator**: these call public APIs (GitHub, Hugging Face, Zenodo, OpenAlex, Open Library) straight from your browser.
-- **OPS Research Lab**, plus small **Big Five**, **MBTI-style** and **DISC** questionnaires. These are for fun and learning only. They aren't validated tests.
+- Steganography Studio (`index.html`): PNG LSB hiding, with an optional key and AES-GCM. Also appended payloads, zero-width and variation-selector text, an LSB analyser (bit planes, RS and chi-square tests), WAV LSB, a hidden-data hunter, Shamir secret sharing and visible watermarks.
+- Secure file share (inside the studio above): encrypts any file into a `.rfsafe` package (AES-GCM, PBKDF2). See below.
+- Cryptography Lab: AES, PBKDF2/HKDF/scrypt, RSA/ECDSA/Ed25519, hashes, TOTP, JWT and X.509 inspectors, plus classical ciphers.
+- Digital Forensics: file signatures, entropy, hashes, a hex viewer, strings, file carving and IOC extraction.
+- Image Forensics: error-level analysis, a noise map, copy-move detection, SSIM/PSNR.
+- File Format Explorer: decoders for PNG, JPEG, GIF, ZIP, PDF, WAV, MP4, ELF, PE and SQLite.
+- Protocol & Packet Lab: reads PCAP/PCAPNG, dissects packets, follows TCP streams.
+- Error Correction: Hamming, Reed–Solomon, convolutional/Viterbi, with noise simulation.
+- Smaller studios for entropy, audio signals, visual encoding (QR, barcodes), binary diffs, data sonification and robustness testing.
+- RedmarkShare: peer-to-peer file sharing over WebTorrent, with a magnet link and QR code.
+- OSINT, web scraping, Open Library and Open Source Locator studios. These call public APIs (GitHub, Hugging Face, Zenodo, OpenAlex, Open Library) straight from your browser.
+- An OPS research lab, plus short Big Five, MBTI-style and DISC questionnaires. These are for fun and learning only. They aren't validated tests.
 
 ## Sharing an encrypted file
 
