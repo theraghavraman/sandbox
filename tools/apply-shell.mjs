@@ -35,6 +35,8 @@ export const DESTINATIONS = [
   ["robustness.html", "Robustness Testing Studio", "Robustness Testing Studio", "▧", "analysis", "Test how data survives common transformations."],
   ["osint.html", "OSINT Studio", "OSINT Studio", "◎", "research", "Browser-only OSINT workbench: query builder, mini browser, domain lookups and a local casebook."],
   ["web-scraping.html", "Web Scraping Studio", "Web Scraping Studio", "⌁", "research", "Extract structured records from permitted public HTML pages or saved files and export CSV or JSON."],
+  ["open-library.html", "Open Library Studio", "Open Library Studio", "📚", "research", "Browser-first discovery for books legally available to read or download free from public-domain and open-access libraries."],
+  ["open-source-locator.html", "Open Source Locator", "Open Source Locator Studio", "⌖", "research", "Browser-first discovery of open-source software, datasets, AI models, research, hardware designs, fonts and other open resources, with source-traceable URLs."],
   ["ops-studio.html", "OPS Research Lab", "OPS Research Lab", "◈", "research", "OPS Research Lab: source-indexed knowledge base, type-code workbench, visual map, research notes and evidence cases."],
   ["big-five-studio.html", "Big Five Studio", "Big Five Studio", "◉", "personality", "Explore five broad personality dimensions with a short self-reflection questionnaire."],
   ["mbti-studio.html", "MBTI Studio", "MBTI Studio", "◇", "personality", "Explore four preference pairs with a short forced-choice exercise; not an official MBTI result."],
@@ -77,7 +79,7 @@ ${HEAD_END}`;
 }
 
 export const HEAD_TAIL = `<!--rf:shell-->
-<link rel="stylesheet" href="redmark-revamp.css?v=2">
+<link rel="stylesheet" href="redmark-revamp.css?v=4">
 <link rel="stylesheet" href="sandbox-shell.css?v=1">
 <script src="sandbox-shell.js?v=1" defer></script>
 <!--/rf:shell-->`;
@@ -87,8 +89,8 @@ const LEGACY_HEAD = [
   /<link\s+rel="preconnect"[^>]*fonts\.g[^>]*>\s*/gi,
   /<link\s+href="https:\/\/fonts\.googleapis\.com[^>]*>\s*/gi,
   /<link\s+rel="icon"[^>]*>\s*/gi,
-  /<link\s+rel="stylesheet"\s+href="redmark-revamp\.css[^"]*">\s*/gi,
-  /<link\s+rel="stylesheet"\s+href="sandbox-shell\.css[^"]*">\s*/gi,
+  /<link\s+rel="stylesheet"\s+href="(?:\.\/)?redmark-revamp\.css[^"]*">\s*/gi,
+  /<link\s+rel="stylesheet"\s+href="(?:\.\/)?sandbox-shell\.css[^"]*">\s*/gi,
   /<script\s+src="sandbox-shell\.js[^"]*"[^>]*><\/script>\s*/gi
 ];
 
@@ -115,8 +117,9 @@ export function transform(html, dest) {
   // ----- chrome -----
   s = stripBlock(s, CHROME_START, CHROME_END);
   s = s.replace(/<header class="top">[\s\S]*?<\/header>\s*/i, "");
-  s = s.replace(/<header class="topbar">[\s\S]*?<\/header>\s*/i, "");
-  s = s.replace(/<aside class="sidebar">[\s\S]*?<\/aside>\s*/i, "");
+  s = s.replace(/<header class="topbar"[^>]*>[\s\S]*?<\/header>\s*/i, "");
+  s = s.replace(/<aside class="sidebar"[^>]*>[\s\S]*?<\/aside>\s*/i, "");
+  s = s.replace(/<div class="nav-scrim"[^>]*><\/div>\s*/i, "");
   const body = s.match(/<body([^>]*)>/i);
   if (!body) throw new Error(dest.file + ": missing <body>");
   let attrs = body[1];
