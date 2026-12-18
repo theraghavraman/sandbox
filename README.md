@@ -38,6 +38,10 @@ python3 -m http.server 8000 --directory sandbox
 
 Open http://localhost:8000. Serve it instead of double-clicking the file, because Web Crypto and the clipboard only work on HTTPS or localhost. Pushing to `main` deploys it to Pages through GitHub Actions.
 
+## Adding a page
+
+All 22 independent destinations share one top bar and sidebar. `tools/apply-shell.mjs` lists them and writes that shared header, sidebar and `<head>` block into every page, so don't edit those parts by hand. To add a page, create the HTML with a `<body>` and one `<main>`, add a line to `DESTINATIONS` in `tools/apply-shell.mjs`, and run `node tools/apply-shell.mjs`. `node tests/site-shell-check.mjs` runs in CI and fails if a page drifts from the shared shell or isn't in the list.
+
 ## Things to know
 
 - Hiding data isn't the same as encrypting it. Turn on encryption if it matters.
