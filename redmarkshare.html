@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 <!--/rf:head-->
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.4.4/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.4.4/build/qrcode.min.js" integrity="sha384-0RsG1yo/crf/1Qc14sho26SXXOTngNCjgJw7fuvXBt9W/OChF/Ijx+aUuBDqQwEk" crossorigin="anonymous"></script>
+<script type="importmap">{"integrity":{"https://cdn.jsdelivr.net/npm/webtorrent@2.6.6/dist/webtorrent.min.js":"sha384-WR4EzE7bAQ9xJhc8s5kGEjv7GjTstOoekdTJYTZ2itxj/1U1Zy9KkOrPs6z18s5r"}}</script>
 <style>
 :root{--ink:#17202c;--ink2:#344354;--muted:#73808d;--canvas:#f3f5f6;--paper:#fff;--line:#e0e5e9;--accent:#ed6a24;--accent2:#ffb23f;--soft:#fff0e5;--green:#18764c;--red:#b53b32;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif;--mono:'Fira Code',monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.55 var(--body)}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ed6a2466;outline-offset:2px}
@@ -20,9 +21,9 @@ main{max-width:1180px;margin:auto;padding:32px 18px 60px}.eyebrow{color:var(--ac
 .relay{margin-top:16px}.relay summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;padding:16px 20px;font:700 16px var(--display)}.relay summary::-webkit-details-marker{display:none}.relay summary small{font:500 11px var(--mono);color:var(--muted)}.relay[open] summary{border-bottom:1px solid var(--line)}.relay .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=password]{width:100%;border:1px solid #d8e0e5;border-radius:10px;padding:11px;background:#fff;color:var(--ink)}
 @media(max-width:760px){.relay .pair{grid-template-columns:1fr}.relay summary{padding:15px}}
 @media(max-width:760px){main{padding:24px 12px 40px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.top{padding:0 12px}}
-</style>
+.file-list{margin-top:10px;display:grid;gap:6px;max-height:280px;overflow:auto}.file-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px}.file-row span{overflow-wrap:anywhere;min-width:0}.file-row .btn{flex:none;padding:6px 12px}.note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;align-items:start}textarea.note-text{min-height:120px;font:14px/1.5 system-ui,sans-serif}.qr-full{position:fixed;inset:0;z-index:1000;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;cursor:pointer}.qr-full p{margin:0;color:#334;font:14px/1.4 system-ui,sans-serif;text-align:center}.qr-full canvas{image-rendering:pixelated;flex:none}</style>
 <!--rf:shell-->
-<link rel="stylesheet" href="redmark-revamp.css?v=2">
+<link rel="stylesheet" href="redmark-revamp.css?v=4">
 <link rel="stylesheet" href="sandbox-shell.css?v=1">
 <script src="sandbox-shell.js?v=1" defer></script>
 <!--/rf:shell-->
@@ -32,18 +33,18 @@ main{max-width:1180px;margin:auto;padding:32px 18px 60px}.eyebrow{color:var(--ac
 <a class="rf-skip" href="#rf-main">Skip to content</a>
 <header class="rf-topbar"><button class="rf-menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="rf-side">☰</button><a class="rf-brand" href="index.html"><span class="rf-mark" aria-hidden="true">RF</span><span class="rf-brand-text"><strong>REDMARK FORGE <span>SANDBOX</span></strong><small>Private-by-design browser tools</small></span></a><div class="rf-top-actions"><span class="rf-pill"><span class="rf-dot" aria-hidden="true"></span>LOCAL PROCESSING</span><span class="rf-pill">v1.0 · EXPERIMENTAL</span></div></header>
 <div class="rf-scrim" hidden></div>
-<aside class="rf-side" id="rf-side" aria-label="Sandbox navigation"><nav class="rf-nav" aria-label="Sandbox destinations"><div class="rf-group">Create &amp; share</div><a class="rf-link" href="index.html"><span class="rf-ico" aria-hidden="true">◈</span>Steganography Studio</a><a class="rf-link is-active" href="redmarkshare.html" aria-current="page"><span class="rf-ico" aria-hidden="true">⇄</span>RedmarkShare · P2P</a><div class="rf-group">Analysis labs</div><a class="rf-link" href="forensics.html"><span class="rf-ico" aria-hidden="true">⌕</span>Digital Forensics Studio</a><a class="rf-link" href="cryptography.html"><span class="rf-ico" aria-hidden="true">♙</span>Cryptography Lab</a><a class="rf-link" href="image-forensics.html"><span class="rf-ico" aria-hidden="true">▧</span>Image Forensics Studio</a><a class="rf-link" href="entropy-information.html"><span class="rf-ico" aria-hidden="true">∑</span>Entropy &amp; Information Studio</a><a class="rf-link" href="audio-signal.html"><span class="rf-ico" aria-hidden="true">♫</span>Audio Signal Studio</a><a class="rf-link" href="protocol-packet.html"><span class="rf-ico" aria-hidden="true">⌁</span>Protocol &amp; Packet Lab</a><a class="rf-link" href="visual-encoding.html"><span class="rf-ico" aria-hidden="true">▦</span>Visual Encoding Studio</a><a class="rf-link" href="binary-diff.html"><span class="rf-ico" aria-hidden="true">⇄</span>Binary Diff Studio</a><a class="rf-link" href="data-sonification.html"><span class="rf-ico" aria-hidden="true">♪</span>Data Sonification Studio</a><a class="rf-link" href="file-format-explorer.html"><span class="rf-ico" aria-hidden="true">▤</span>File Format Explorer</a><a class="rf-link" href="error-correction.html"><span class="rf-ico" aria-hidden="true">⌁</span>Error Correction Studio</a><a class="rf-link" href="robustness.html"><span class="rf-ico" aria-hidden="true">▧</span>Robustness Testing Studio</a><div class="rf-group">Research</div><a class="rf-link" href="osint.html"><span class="rf-ico" aria-hidden="true">◎</span>OSINT Studio</a><a class="rf-link" href="web-scraping.html"><span class="rf-ico" aria-hidden="true">⌁</span>Web Scraping Studio</a><a class="rf-link" href="ops-studio.html"><span class="rf-ico" aria-hidden="true">◈</span>OPS Research Lab</a><div class="rf-group">Personality labs</div><a class="rf-link" href="big-five-studio.html"><span class="rf-ico" aria-hidden="true">◉</span>Big Five Studio</a><a class="rf-link" href="mbti-studio.html"><span class="rf-ico" aria-hidden="true">◇</span>MBTI Studio</a><a class="rf-link" href="disc-studio.html"><span class="rf-ico" aria-hidden="true">▦</span>DISC Studio</a></nav><div class="rf-side-foot"><strong>20 independent destinations.</strong>Each tool has its own page, controls, state and logic. Browser-first processing; no studio-to-studio runtime dependency.</div></aside>
+<aside class="rf-side" id="rf-side" aria-label="Sandbox navigation"><nav class="rf-nav" aria-label="Sandbox destinations"><div class="rf-group">Create &amp; share</div><a class="rf-link" href="index.html"><span class="rf-ico" aria-hidden="true">◈</span>Steganography Studio</a><a class="rf-link is-active" href="redmarkshare.html" aria-current="page"><span class="rf-ico" aria-hidden="true">⇄</span>RedmarkShare · P2P</a><div class="rf-group">Analysis labs</div><a class="rf-link" href="forensics.html"><span class="rf-ico" aria-hidden="true">⌕</span>Digital Forensics Studio</a><a class="rf-link" href="cryptography.html"><span class="rf-ico" aria-hidden="true">♙</span>Cryptography Lab</a><a class="rf-link" href="image-forensics.html"><span class="rf-ico" aria-hidden="true">▧</span>Image Forensics Studio</a><a class="rf-link" href="entropy-information.html"><span class="rf-ico" aria-hidden="true">∑</span>Entropy &amp; Information Studio</a><a class="rf-link" href="audio-signal.html"><span class="rf-ico" aria-hidden="true">♫</span>Audio Signal Studio</a><a class="rf-link" href="protocol-packet.html"><span class="rf-ico" aria-hidden="true">⌁</span>Protocol &amp; Packet Lab</a><a class="rf-link" href="visual-encoding.html"><span class="rf-ico" aria-hidden="true">▦</span>Visual Encoding Studio</a><a class="rf-link" href="binary-diff.html"><span class="rf-ico" aria-hidden="true">⇄</span>Binary Diff Studio</a><a class="rf-link" href="data-sonification.html"><span class="rf-ico" aria-hidden="true">♪</span>Data Sonification Studio</a><a class="rf-link" href="file-format-explorer.html"><span class="rf-ico" aria-hidden="true">▤</span>File Format Explorer</a><a class="rf-link" href="error-correction.html"><span class="rf-ico" aria-hidden="true">⌁</span>Error Correction Studio</a><a class="rf-link" href="robustness.html"><span class="rf-ico" aria-hidden="true">▧</span>Robustness Testing Studio</a><div class="rf-group">Research</div><a class="rf-link" href="osint.html"><span class="rf-ico" aria-hidden="true">◎</span>OSINT Studio</a><a class="rf-link" href="web-scraping.html"><span class="rf-ico" aria-hidden="true">⌁</span>Web Scraping Studio</a><a class="rf-link" href="open-library.html"><span class="rf-ico" aria-hidden="true">📚</span>Open Library Studio</a><a class="rf-link" href="open-source-locator.html"><span class="rf-ico" aria-hidden="true">⌖</span>Open Source Locator</a><a class="rf-link" href="ops-studio.html"><span class="rf-ico" aria-hidden="true">◈</span>OPS Research Lab</a><div class="rf-group">Personality labs</div><a class="rf-link" href="big-five-studio.html"><span class="rf-ico" aria-hidden="true">◉</span>Big Five Studio</a><a class="rf-link" href="mbti-studio.html"><span class="rf-ico" aria-hidden="true">◇</span>MBTI Studio</a><a class="rf-link" href="disc-studio.html"><span class="rf-ico" aria-hidden="true">▦</span>DISC Studio</a></nav><div class="rf-side-foot"><strong>22 independent destinations.</strong>Each tool has its own page, controls, state and logic. Browser-first processing; no studio-to-studio runtime dependency.</div></aside>
 <!--/rf:chrome-->
 <main id="rf-main" tabindex="-1">
-<div class="page-head"><div><div class="eyebrow">Redmark Forge / P2P transfer</div><h1>Send big. Share directly.</h1><p>Torrent-style chunked transfers, peer discovery, QR handoff and automatic reconstruction. Choose one file; RedmarkShare handles the pieces.</p></div><div class="head-badge">BROWSER-BASED · NO ACCOUNT</div></div>
+<div class="page-head"><div><div class="eyebrow">Redmark Forge / P2P transfer</div><h1>Send big. Share directly.</h1><p>Torrent-style chunked transfers, peer discovery, QR handoff and automatic reconstruction. Choose one or more files; RedmarkShare handles the pieces.</p></div><div class="head-badge">BROWSER-BASED · NO ACCOUNT</div></div>
 <div class="grid">
 <section class="card">
-<div class="panel-head"><h2>↗ Send a file</h2><p>Select one file and create a torrent-style share that another RedmarkShare peer can join.</p></div>
+<div class="panel-head"><h2>↗ Send files</h2><p>Select one or more files and create a torrent-style share that another RedmarkShare peer can join.</p></div>
 <div class="panel-body">
-<div class="field"><label for="sendFile">File to share</label><input id="sendFile" type="file"><div class="hint">Large files are processed as torrent pieces, not converted into one giant JavaScript buffer. Keep this tab open and the original file available while sharing.</div></div>
+<div class="field"><label for="sendFile">File(s) to share</label><input id="sendFile" type="file" multiple><div class="hint">Large files are processed as torrent pieces, not converted into one giant JavaScript buffer. Keep this tab open and the original file available while sharing.</div></div>
 <div class="btns"><button class="btn orange" id="startSeed">Create share & QR</button><button class="btn" id="stopSeed" disabled>Stop sharing</button></div>
 <div id="sendStatus" class="status">Choose a file to begin.</div>
-<div class="stats"><div class="stat"><small>File size</small><strong id="sendSize">—</strong></div><div class="stat"><small>Connected peers</small><strong id="seedPeers">0</strong></div><div class="stat"><small>Uploaded</small><strong id="uploaded">0 B</strong></div></div>
+<div class="stats"><div class="stat"><small>Size</small><strong id="sendSize">—</strong></div><div class="stat"><small>Connected peers</small><strong id="seedPeers">0</strong></div><div class="stat"><small>Uploaded</small><strong id="uploaded">0 B</strong></div></div>
 <div class="section-label">Scan to join</div><div class="qrbox" id="sendQr"><span class="hint">Your share QR appears here.</span></div>
 <div class="field"><label for="magnetOut">Magnet link (fallback)</label><textarea id="magnetOut" readonly placeholder="Created after the torrent metadata is ready"></textarea></div>
 <div class="btns"><button class="btn" id="copyMagnet" disabled>Copy magnet link</button></div>
@@ -53,7 +54,7 @@ main{max-width:1180px;margin:auto;padding:32px 18px 60px}.eyebrow{color:var(--ac
 <div class="panel-body">
 <div class="btns"><button class="btn orange" id="scanBtn">Scan QR with camera</button><button class="btn" id="stopScan" disabled>Stop camera</button></div>
 <video id="camera" class="camera" playsinline muted></video>
-<div class="hint" id="scanHint">Camera scanning uses BarcodeDetector where available. If your browser doesn't support it, paste the magnet link below.</div>
+<div class="hint" id="scanHint">Works with a phone camera or a computer webcam: hold the sender's QR in front of it. You can also paste the magnet link below.</div>
 <div class="field" style="margin-top:15px"><label for="magnetIn">Magnet link</label><textarea id="magnetIn" placeholder="magnet:?xt=urn:btih:…"></textarea></div>
 <div class="btns"><button class="btn primary" id="startDownload">Connect & receive</button><button class="btn" id="stopDownload" disabled>Cancel transfer</button></div>
 <div id="receiveStatus" class="status">Waiting for a share link.</div>
@@ -61,7 +62,30 @@ main{max-width:1180px;margin:auto;padding:32px 18px 60px}.eyebrow{color:var(--ac
 <div class="stats"><div class="stat"><small>Progress</small><strong id="progressText">0%</strong></div><div class="stat"><small>Peers</small><strong id="downloadPeers">0</strong></div><div class="stat"><small>Speed</small><strong id="downloadSpeed">0 B/s</strong></div></div>
 <div class="stat" style="margin-top:8px"><small>File</small><strong id="receiveFile">—</strong></div>
 <div class="btns"><button class="btn orange" id="saveFile" disabled>Save completed file</button></div>
+<div id="receiveList" class="file-list" hidden></div>
 <div class="hint" style="margin-top:8px">For files over 10 GB, use a Chromium-based browser with file-saving support and sufficient free disk space. RedmarkShare streams the received file to disk where the File System Access API is available; it avoids building a single giant Blob in memory.</div>
+</div></section>
+<section class="card" id="noteCard" style="grid-column:1/-1">
+<div class="panel-head"><h2>✎ Quick note</h2><p>Share clipboard text between devices with the same QR handoff. Short notes travel inside the QR itself, so the other device needs no connection to this one; longer notes are sent peer-to-peer like a file.</p></div>
+<div class="body note-grid">
+<div>
+<div class="field"><label for="noteText">Note to share</label><textarea id="noteText" class="note-text" placeholder="Type or paste text, a link, an address, a code…"></textarea></div>
+<div class="btns"><button class="btn" id="notePaste" type="button">Paste from clipboard</button><button class="btn orange" id="noteCreate" type="button">Create note QR</button><button class="btn" id="noteStop" type="button" disabled>Stop note share</button></div>
+<div id="noteSendStatus" class="status">Type or paste a note, then create its QR.</div>
+<div class="qrbox" id="noteQr"><span class="hint">The note QR appears here.</span></div>
+<div class="field"><label for="noteLink">Note link (fallback)</label><textarea id="noteLink" readonly placeholder="Created with the QR"></textarea></div>
+<div class="btns"><button class="btn" id="noteFull" type="button" disabled>Show QR full screen</button><button class="btn" id="noteCopyLink" type="button" disabled>Copy note link</button></div>
+</div>
+<div>
+<div class="btns" style="margin-top:0"><button class="btn orange" id="noteScan" type="button">Scan note QR</button><button class="btn" id="noteScanStop" type="button" disabled>Stop camera</button></div>
+<video id="noteCamera" class="camera" playsinline muted></video>
+<div class="hint">Works with a phone camera or a computer webcam: hold the other screen's QR in front of it. A phone's normal camera app can open the note QR too, or paste the note link below.</div>
+<div class="field" style="margin-top:15px"><label for="noteLinkIn">Note link</label><textarea id="noteLinkIn" placeholder="https://…redmarkshare.html#note=…"></textarea></div>
+<div class="btns"><button class="btn primary" id="noteOpen" type="button">Open note</button></div>
+<div id="noteRecvStatus" class="status">Waiting for a note.</div>
+<div class="field" style="margin-top:12px"><label for="noteOut">Received note</label><textarea id="noteOut" class="note-text" readonly placeholder="A received note appears here."></textarea></div>
+<div class="btns"><button class="btn orange" id="noteCopy" type="button" disabled>Copy note</button></div>
+</div>
 </div></section>
 </div>
 <details class="card relay" id="relayBox">
@@ -134,7 +158,7 @@ const trackers = [
 const STUN = { urls: ['stun:stun.l.google.com:19302', 'stun:global.stun.twilio.com:3478'] };
 const RELAY_KEY = 'redmarkshare.turn';
 const SAVE_BLOB_LIMIT = 1024 ** 3; // in-memory save fallback (no File System Access API) up to 1 GB
-let client = null, clientNeedsRebuild = false, seedTorrent = null, downloadTorrent = null, peerTimer = null, cameraStream = null, scanFrame = null, scanActive = false, completedFile = null;
+let client = null, clientNeedsRebuild = false, seedTorrent = null, downloadTorrent = null, peerTimer = null, cameraStream = null, scanFrame = null, scanActive = false, completedFile = null, completedFiles = [];
 const fmt = n => { if (!Number.isFinite(n)) return '—'; const u=['B','KB','MB','GB','TB']; let i=0; while(n>=1024&&i<u.length-1){n/=1024;i++} return (n<10&&i?n.toFixed(1):Math.round(n))+' '+u[i]; };
 const plural = (n,w) => n+' '+w+(n===1?'':'s');
 function status(id,msg,kind=''){ const el=$(id); el.textContent=msg; el.className='status'+(kind?' '+kind:''); }
@@ -163,17 +187,51 @@ function getClient(){
 // torrent.destroy() removes the torrent from the client synchronously, so the same
 // magnet can be added again right away (client.remove() is async and can reject).
 function cleanupTorrent(t){ if(t && !t.destroyed){ try{t.destroy();}catch{} } }
+// Safari on iPhone in Private Browsing (and other browsers without the origin-private file system) cannot open the
+// storage WebTorrent keeps pieces in, so transfers failed there with "UnknownError". Detect that once and keep the
+// pieces in memory instead; everywhere else WebTorrent's default storage is used as before.
+class MemoryChunkStore{constructor(chunkLength){this.chunkLength=Number(chunkLength);this.chunks=[];this.closed=false;}
+  put(i,buf,cb=()=>{}){if(this.closed)return queueMicrotask(()=>cb(new Error('Storage is closed')));this.chunks[i]=buf;queueMicrotask(()=>cb(null));}
+  get(i,opts,cb=()=>{}){if(typeof opts==='function')return this.get(i,null,opts);if(this.closed)return queueMicrotask(()=>cb(new Error('Storage is closed')));let buf=this.chunks[i];if(!buf){const e=new Error('Chunk not found');e.notFound=true;return queueMicrotask(()=>cb(e));}const off=(opts&&opts.offset)||0,len=(opts&&opts.length)||(buf.length-off);if(off!==0||len!==buf.length)buf=buf.slice(off,off+len);queueMicrotask(()=>cb(null,buf));}
+  close(cb=()=>{}){this.closed=true;queueMicrotask(()=>cb(null));}
+  destroy(cb=()=>{}){this.closed=true;this.chunks=[];queueMicrotask(()=>cb(null));}}
+let memoryPieces=false;
+const storeCheck=(async()=>{try{if(navigator.storage&&navigator.storage.getDirectory){await navigator.storage.getDirectory();return;}}catch{}memoryPieces=true;})();
+// Pieces of every file sent or received are kept in the browser's private storage (OPFS), which every GitHub Pages
+// site on this origin can read, in a folder named "<name> - <first 8 hex digits of the infohash>". Tabs that send or
+// receive the same file share that folder, so each holds a shared Web Lock on it for as long as its torrent lives, and
+// the folder is deleted only when the lock can be taken exclusively: when no open tab still uses it.
+// Without Web Locks, WebTorrent deletes the pieces itself when the torrent is destroyed.
+const pieceStoreOpt=()=>memoryPieces?{store:MemoryChunkStore,destroyStoreOnDestroy:true}:navigator.locks?{}:{destroyStoreOnDestroy:true};
+const piecesLock=h=>'rs-pieces:'+h;
+// Only folders in WebTorrent's own layout (numbered piece files and nothing else) are touched.
+function dropPieces(h){return navigator.locks.request(piecesLock(h),{ifAvailable:true},async lock=>{
+  if(!lock||(client&&client.torrents.some(t=>!t.infoHash||t.infoHash.startsWith(h))))return;
+  const root=await navigator.storage.getDirectory();
+  for await(const [name,dir] of root.entries()){if(dir.kind!=='directory'||!name.endsWith(' - '+h))continue;
+    let pieces=true;for await(const [n,e] of dir.entries())if(e.kind!=='file'||!/^\d+$/.test(n)){pieces=false;break;}
+    if(pieces)await root.removeEntry(name,{recursive:true});}}).catch(()=>{});}
+function holdPieces(t){if(!navigator.locks||memoryPieces)return;
+  const take=()=>{if(t.destroyed)return;const h=t.infoHash.slice(0,8);
+    navigator.locks.request(piecesLock(h),{mode:'shared'},()=>new Promise(done=>t.destroyed?done():t.once('close',done))).then(()=>dropPieces(h),()=>{});};
+  if(t.infoHash)take();else t.once('infoHash',take);}
+// Remove piece folders left behind by earlier visits (a tab was closed while still sending or receiving).
+storeCheck.then(async()=>{if(memoryPieces||!navigator.locks)return;try{const root=await navigator.storage.getDirectory(),hashes=new Set();
+  for await(const [name,dir] of root.entries()){const m=dir.kind==='directory'&&/ - ([0-9a-f]{8})$/.exec(name);if(m)hashes.add(m[1]);}
+  for(const h of hashes)await dropPieces(h);}catch{}});
 function renderQR(value,box){ box.replaceChildren(); if(!window.QRCode){box.textContent='QR generator failed to load. Use the magnet link instead.';return;} const canvas=document.createElement('canvas'); box.append(canvas); QRCode.toCanvas(canvas,value,{width:300,margin:3,errorCorrectionLevel:'M'},err=>{if(err)box.textContent='Could not create QR. Copy the magnet link instead.';}); }
 function receiverPageUrl(magnet){const u=new URL('./redmarkshare.html',window.location.href);u.search='';u.hash='';u.searchParams.set('magnet',magnet);return u.href;}
 
 // ---------- Send ----------
-$('sendFile').addEventListener('change',()=>{const f=$('sendFile').files[0];$('sendSize').textContent=f?fmt(f.size):'—';});
+$('sendFile').addEventListener('change',()=>{const fs=[...$('sendFile').files],total=fs.reduce((n,f)=>n+f.size,0);$('sendSize').textContent=!fs.length?'—':fs.length===1?fmt(total):plural(fs.length,'file')+' · '+fmt(total);});
 $('startSeed').addEventListener('click',()=>{
-  const file=$('sendFile').files[0]; if(!file){status('sendStatus','Choose a file first.','warn');return;}
+  const files=[...$('sendFile').files],file=files[0]; if(!file){status('sendStatus','Choose a file first.','warn');return;}
+  // One file is seeded exactly as before; several become one multi-file torrent behind the same magnet/QR.
+  const multi=files.length>1,input=multi?files:file,shareName=multi?'RedmarkShare '+files.length+' files':file.name,label=multi?plural(files.length,'file'):file.name,total=files.reduce((n,f)=>n+f.size,0);
   try{
     getClient(); if(seedTorrent){cleanupTorrent(seedTorrent);seedTorrent=null;} $('startSeed').disabled=true; $('stopSeed').disabled=false;
     $('sendQr').textContent='Preparing torrent pieces and metadata…'; $('magnetOut').value=''; $('copyMagnet').disabled=true;
-    status('sendStatus','Preparing '+file.name+' ('+fmt(file.size)+'). Keep this page open while metadata is created.');
+    status('sendStatus','Preparing '+label+' ('+fmt(total)+'). Keep this page open while metadata is created.');
     let torrent;
     const publishShare = () => {
       if (!torrent || !seedTorrent || seedTorrent !== torrent || !torrent.magnetURI) return;
@@ -181,10 +239,10 @@ $('startSeed').addEventListener('click',()=>{
       renderQR(receiverPageUrl(torrent.magnetURI),$('sendQr'));
       if(!torrent.numPeers) status('sendStatus','Share link and QR are ready. Recipient can scan now. Keep this tab open and in the foreground until the transfer finishes.','ok');
     };
-    torrent = client.seed(file,{name:file.name,announce:trackers},seededTorrent=>{
+    torrent = client.seed(input,{name:shareName,announce:trackers,...pieceStoreOpt()},seededTorrent=>{
       torrent=seededTorrent; seedTorrent=seededTorrent; publishShare(); updateSeedStats();
     });
-    seedTorrent=torrent;
+    seedTorrent=torrent;holdPieces(torrent);
     torrent.on('infoHash',publishShare);
     torrent.on('metadata',publishShare);
     torrent.on('ready',publishShare);
@@ -208,7 +266,7 @@ function readMagnet(value){let v=value.trim();try{if(v.startsWith('http://')||v.
 function setReceiveIdle(){ $('startDownload').disabled=false; $('stopDownload').disabled=true; }
 function cancelDownload(){
   if(peerTimer){clearTimeout(peerTimer);peerTimer=null;}
-  const t=downloadTorrent; downloadTorrent=null; completedFile=null; $('saveFile').disabled=true;
+  const t=downloadTorrent; downloadTorrent=null; completedFile=null; completedFiles=[]; $('saveFile').disabled=true; $('saveFile').textContent='Save completed file'; $('receiveList').hidden=true; $('receiveList').replaceChildren();
   cleanupTorrent(t);
 }
 function startReceive(){
@@ -218,29 +276,31 @@ function startReceive(){
   cancelDownload();
   $('startDownload').disabled=true;$('stopDownload').disabled=false;
   $('progressBar').style.width='0%';$('progressText').textContent='0%';$('downloadPeers').textContent='0';$('downloadSpeed').textContent='0 B/s';$('receiveFile').textContent='Finding peers…';
-  status('receiveStatus','Looking for the sender through the trackers…');
+  status('receiveStatus','Looking for the sender through the trackers…'+(memoryPieces?' Private browsing: the received file is kept in memory, so very large files may not fit.':''));
   let torrent;
-  try{ torrent=client.add(magnet,{announce:trackers}); }catch(e){ status('receiveStatus',e.message||'Could not start transfer.','err'); setReceiveIdle(); return; }
-  downloadTorrent=torrent;
+  try{ torrent=client.add(magnet,{announce:trackers,...pieceStoreOpt()}); }catch(e){ status('receiveStatus',e.message||'Could not start transfer.','err'); setReceiveIdle(); return; }
+  downloadTorrent=torrent;holdPieces(torrent);
   let failedAttempts=0;
   const active=()=>downloadTorrent===torrent;
-  const refresh=()=>{if(!active())return;const p=Math.round((torrent.progress||0)*100);$('progressBar').style.width=p+'%';$('progressText').textContent=p+'%';$('downloadPeers').textContent=torrent.numPeers;$('downloadSpeed').textContent=fmt(client.downloadSpeed)+'/s';if(torrent.files[0])$('receiveFile').textContent=torrent.files[0].name+' · '+fmt(torrent.files[0].length);};
+  const refresh=()=>{if(!active())return;const p=Math.round((torrent.progress||0)*100);$('progressBar').style.width=p+'%';$('progressText').textContent=p+'%';$('downloadPeers').textContent=torrent.numPeers;$('downloadSpeed').textContent=fmt(client.downloadSpeed)+'/s';if(torrent.files.length>1)$('receiveFile').textContent=plural(torrent.files.length,'file')+' · '+fmt(torrent.length);else if(torrent.files[0])$('receiveFile').textContent=torrent.files[0].name+' · '+fmt(torrent.files[0].length);};
   torrent.on('wire',()=>{ if(!active())return; if(peerTimer){clearTimeout(peerTimer);peerTimer=null;} refresh(); if(!torrent.files.length) status('receiveStatus','Connected to the sender. Loading file details…','ok'); });
-  torrent.on('metadata',()=>{ if(!active())return; refresh(); status('receiveStatus','Receiving '+(torrent.files[0]?torrent.files[0].name:'file')+'. Pieces are verified as they arrive.','ok'); });
+  torrent.on('metadata',()=>{ if(!active())return; refresh(); status('receiveStatus','Receiving '+(torrent.files.length>1?plural(torrent.files.length,'file'):torrent.files[0]?torrent.files[0].name:'file')+'. Pieces are verified as they arrive.','ok'); });
   torrent.on('download',refresh);
   torrent.on('warning',err=>{
     if(!active())return; const m=String(err&&err.message||err);
     if(/connection (failed|error)/i.test(m)){ failedAttempts++; if(!torrent.numPeers){ if(peerTimer){clearTimeout(peerTimer);peerTimer=null;} status('receiveStatus','The sender was found, but the direct connection failed ('+plural(failedAttempts,'attempt')+'). '+relayAdvice(),'warn'); } }
     else console.warn('RedmarkShare (receive):',m);
   });
-  torrent.on('done',()=>{ if(!active())return; refresh(); completedFile=torrent.files[0]||null; $('saveFile').disabled=!completedFile; status('receiveStatus','All pieces are downloaded and verified. Tap Save completed file.','ok'); setReceiveIdle(); });
+  torrent.on('done',()=>{ if(!active())return; refresh(); completedFile=torrent.files[0]||null; completedFiles=[...torrent.files]; $('saveFile').disabled=!completedFile;
+    if(completedFiles.length>1){ $('saveFile').textContent='Save all '+completedFiles.length+' files'; renderReceiveList(); status('receiveStatus','All '+completedFiles.length+' files are downloaded and verified. Tap Save all, or save them one by one below.','ok'); }
+    else status('receiveStatus','All pieces are downloaded and verified. Tap Save completed file.','ok');
+    setReceiveIdle(); });
   torrent.on('error',err=>{ if(!active())return; status('receiveStatus','Transfer error: '+(err.message||err),'err'); downloadTorrent=null; setReceiveIdle(); });
   peerTimer=setTimeout(()=>{ peerTimer=null; if(active() && !torrent.numPeers && !failedAttempts) status('receiveStatus','Still looking for the sender after 25 seconds. Check the sender\'s page is open, in the foreground, and still sharing. '+relayAdvice(),'warn'); },25000);
 }
 $('startDownload').addEventListener('click',startReceive);
 $('stopDownload').addEventListener('click',()=>{cancelDownload();setReceiveIdle();status('receiveStatus','Transfer cancelled.','warn');});
-$('saveFile').addEventListener('click',async()=>{
-  if(!completedFile){status('receiveStatus','No completed file is ready to save.','warn');return;}
+async function saveOne(completedFile){
   try{
     if(window.showSaveFilePicker){
       const handle=await window.showSaveFilePicker({suggestedName:completedFile.name});
@@ -258,16 +318,71 @@ $('saveFile').addEventListener('click',async()=>{
       status('receiveStatus','Download started: '+completedFile.name+' ('+fmt(completedFile.length)+'). Check your Downloads.','ok');
     }
   }catch(e){if(e.name==='AbortError'){status('receiveStatus','Save cancelled. Your completed file remains available; tap Save completed file to try again.','warn');}else status('receiveStatus',e.message||'Could not save file. Check disk space and browser permissions.','err');}
+}
+// Path of a received file inside the share, without the share's own folder name.
+function relPath(f){const parts=String(f.path||f.name).split(/[\\/]/).filter(Boolean);if(parts.length>1&&downloadTorrentName&&parts[0]===downloadTorrentName)parts.shift();return parts.filter(x=>x!=='.'&&x!=='..');}
+let downloadTorrentName='';
+function renderReceiveList(){const box=$('receiveList');box.replaceChildren();downloadTorrentName=completedFiles[0]&&completedFiles[0].path&&completedFiles[0].path.includes('/')?completedFiles[0].path.split('/')[0]:'';
+  for(const f of completedFiles){const row=document.createElement('div');row.className='file-row';const name=document.createElement('span');name.textContent=relPath(f).join('/')+' · '+fmt(f.length);const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Save';b.addEventListener('click',()=>saveOne(f));row.append(name,b);box.append(row);}
+  box.hidden=false;}
+async function saveAll(){
+  if(window.showDirectoryPicker){
+    let dir;try{dir=await window.showDirectoryPicker({mode:'readwrite'});}catch(e){if(e.name==='AbortError'){status('receiveStatus','Save cancelled. Your files remain available; save them all again or one by one below.','warn');return;}throw e;}
+    let n=0;for(const f of completedFiles){const parts=relPath(f);let d=dir;for(const sub of parts.slice(0,-1))d=await d.getDirectoryHandle(sub,{create:true});
+      n++;status('receiveStatus','Writing '+n+' of '+completedFiles.length+': '+parts.join('/')+'… keep this tab open.','warn');
+      const w=await (await d.getFileHandle(parts[parts.length-1]||('file-'+n),{create:true})).createWritable();await f.stream().pipeTo(w);}
+    status('receiveStatus','Saved all '+completedFiles.length+' files into the folder you chose.','ok');return;}
+  // No folder access (phones, Firefox, Safari): download each file; the browser may ask to allow multiple downloads.
+  const total=completedFiles.reduce((s,f)=>s+f.length,0);if(total>SAVE_BLOB_LIMIT)throw new Error('These files total '+fmt(total)+', too much to save from memory in this browser. Save them one by one below, or use desktop Chrome or Edge to save all at once.');
+  for(const f of completedFiles){const url=URL.createObjectURL(await f.blob());const a=document.createElement('a');a.href=url;a.download=relPath(f).join('_')||f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);await new Promise(r=>setTimeout(r,400));}
+  status('receiveStatus','Started '+completedFiles.length+' downloads. If your browser blocked some, allow multiple downloads or save them one by one below.','ok');}
+$('saveFile').addEventListener('click',async()=>{
+  if(!completedFile){status('receiveStatus','No completed file is ready to save.','warn');return;}
+  if(completedFiles.length>1){try{await saveAll();}catch(e){status('receiveStatus',e.message||'Could not save the files. Check disk space and browser permissions.','err');}return;}
+  await saveOne(completedFile);
 });
+// QR reading for the in-page scanners. The browser's own BarcodeDetector is used where it supports QR (Android,
+// ChromeOS, Chrome on macOS). Elsewhere (most laptops, iPhone, Firefox) frames go to ZXing compiled to WebAssembly,
+// which reads small, tilted or slightly blurred codes on another phone's screen; jsQR is the last resort.
+const scriptLoads={};
+function loadScript(src,global,integrity){if(window[global])return Promise.resolve(window[global]);return scriptLoads[src]||(scriptLoads[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.integrity=integrity;s.crossOrigin='anonymous';s.onload=()=>window[global]?res(window[global]):rej(new Error('The QR decoder did not load.'));s.onerror=()=>{delete scriptLoads[src];rej(new Error('The QR decoder could not be downloaded. Check the connection, or paste the link instead.'));};document.head.append(s);}));}
+const loadJsQR=()=>loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','jsQR','sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx');
+// The decoder and its WebAssembly are pinned by hash; a CDN copy that differs is refused rather than run.
+async function loadZXing(){const z=await loadScript('https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.4/dist/iife/reader/index.js','ZXingWASM','sha384-PN2+TcV6o3ygq0xnuFCxKBra0Yt4uPsZhoQ/vGYAwE57BrG9nHTvynv6YPyluWaU');const wasm=await (await fetch('https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.4/dist/reader/zxing_reader.wasm',{integrity:'sha384-uU3W9ksDBq9UOyHhv5S9GtsH9dlOsIMpeSy3WpglpRsLh12aEnMYcjZeSJq5MEum'})).arrayBuffer();await z.prepareZXingModule({overrides:{wasmBinary:wasm},fireImmediately:true});return z;}
+async function makeQrReader(){
+  let native=null,nativeOk=false;
+  try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code')){native=new BarcodeDetector({formats:['qr_code']});nativeOk=true;}}catch{}
+  const cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});
+  const grab=(v,crop,zoom)=>{const w=v.videoWidth,h=v.videoHeight;if(!w||!h)return null;const side=Math.min(w,h)*0.6,sw=crop?side:w,sh=crop?side:h,k=crop?zoom:Math.min(1,1280/Math.max(w,h));
+    cv.width=Math.round(sw*k);cv.height=Math.round(sh*k);g.imageSmoothingQuality='high';g.drawImage(v,crop?(w-side)/2:0,crop?(h-side)/2:0,sw,sh,0,0,cv.width,cv.height);return g.getImageData(0,0,cv.width,cv.height);};
+  let fallback=null;
+  const getFallback=()=>fallback||(fallback=(async()=>{
+    try{const z=await loadZXing();return async v=>{const img=grab(v,false);if(!img)return'';const r=await z.readBarcodesFromImageData(img,{formats:['QRCode'],tryHarder:true,maxNumberOfSymbols:1});return r.length&&r[0].isValid&&r[0].text||'';};}
+    catch{const decode=await loadJsQR();let m=0;
+      // jsQR misses small codes in a full frame, so it alternates with a 2x enlarged centre crop.
+      return async v=>{const img=grab(v,(m++&1)===1,2);if(!img)return'';const r=decode(img.data,img.width,img.height,{inversionAttempts:'dontInvert'});return r&&r.data||'';};}
+  })());
+  if(!nativeOk)return await getFallback();
+  // Built-in detector first. Some phones expose it but it errors or never finds anything, so after 3 s without a result
+  // the fallback decoder also gets every other frame, and takes over completely if the built-in detector keeps failing.
+  const t0=Date.now();let n=0,fails=0;
+  return async v=>{const useNative=nativeOk&&(Date.now()-t0<3000||(n++&1)===0);
+    if(useNative){try{const c=await native.detect(v);if(c.length&&c[0].rawValue)return c[0].rawValue;}catch{if(++fails>=5)nativeOk=false;}return'';}
+    try{return await (await getFallback())(v);}catch{return'';}};
+}
+const CAMERA={video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false};
+const SCAN_TIP='Still looking. Hold the QR steady about 15–30 cm from the camera so it fills about half of the view, and turn up the other screen’s brightness to avoid glare.';
+const isFileLink=v=>{try{return v.startsWith('magnet:?')||((v.startsWith('https://')||v.startsWith('http://'))&&new URL(v).searchParams.has('magnet'));}catch{return false;}};
+const isNoteLink=v=>/[?#&]note=/.test(v);
 async function stopCamera(){scanActive=false;if(scanFrame)cancelAnimationFrame(scanFrame);scanFrame=null;if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;} $('camera').srcObject=null;$('camera').style.display='none';$('scanBtn').disabled=false;$('stopScan').disabled=true;}
 $('stopScan').addEventListener('click',stopCamera);
 $('scanBtn').addEventListener('click',async()=>{
-  if(!('BarcodeDetector' in window)){status('receiveStatus','QR camera scanning is not supported by this browser. Paste the sender magnet link instead.','warn');$('scanHint').textContent='This browser has no BarcodeDetector QR scanner. Paste the magnet link from the sender.';return;}
   try{
-    const detector=new BarcodeDetector({formats:['qr_code']});cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    const readQr=await makeQrReader();cameraStream=await navigator.mediaDevices.getUserMedia(CAMERA);
     const video=$('camera');video.srcObject=cameraStream;video.style.display='block';await video.play();scanActive=true;$('scanBtn').disabled=true;$('stopScan').disabled=false;status('receiveStatus','Point the camera at the sender QR code.','warn');
-    const tick=async()=>{if(!scanActive)return;try{const codes=await detector.detect(video);if(codes.length&&codes[0].rawValue){const v=codes[0].rawValue;let accepted=false;try{accepted=v.startsWith('magnet:?')||((v.startsWith('https://')||v.startsWith('http://'))&&new URL(v).searchParams.has('magnet'));}catch{}if(accepted){ $('magnetIn').value=v;await stopCamera();status('receiveStatus','QR scanned. Connecting…','ok');startReceive();return;}}}catch{}scanFrame=requestAnimationFrame(tick);};tick();
-  }catch(e){await stopCamera();status('receiveStatus','Could not access camera. Check browser permission or paste the magnet link. '+e.message,'err');}
+    const scanStart=Date.now();let tipShown=false;
+    const tick=async()=>{if(!scanActive)return;if(!tipShown&&Date.now()-scanStart>10000){tipShown=true;status('receiveStatus',SCAN_TIP,'warn');}try{const v=await readQr(video);if(v){if(isFileLink(v)){ $('magnetIn').value=v;await stopCamera();status('receiveStatus','QR scanned. Connecting…','ok');startReceive();return;}if(isNoteLink(v)){await stopCamera();status('receiveStatus','That QR is a Quick note; it is shown in the Quick note panel below.','ok');openNoteLink(v);return;}}}catch{}scanFrame=requestAnimationFrame(tick);};tick();
+  }catch(e){await stopCamera();status('receiveStatus',/QR decoder/.test(e.message)?e.message:'Could not access camera. Check browser permission or paste the magnet link. '+e.message,'err');}
 });
 
 // ---------- Relay settings UI ----------
@@ -305,7 +420,90 @@ showRelayState();
 // When the phone's native camera opens the QR URL, prefill the magnet and start receiving.
 // This lets the recipient use the same published Sandbox page without installing an app.
 const incoming = new URLSearchParams(window.location.search).get('magnet');
-if(incoming){$('magnetIn').value=incoming;status('receiveStatus','Share link opened from QR. Connecting automatically…','ok');setTimeout(startReceive,350);}
+if(incoming){$('magnetIn').value=incoming;status('receiveStatus','Share link opened from QR. Connecting automatically…','ok');storeCheck.then(()=>setTimeout(startReceive,350));}
+// ---------- Quick note: clipboard text by QR ----------
+// Short notes are carried inside the QR/link itself (#note=…, never sent to the server); longer ones are seeded
+// as a tiny torrent and the link carries ?note=<magnet>. This block does not touch the file send/receive flow.
+const NOTE_QR_MAX=1000, NOTE_MAX_BYTES=1048576;
+let noteSeedTorrent=null, noteDownload=null, noteStream=null, noteScanActive=false, noteScanFrame=null;
+const b64uEnc=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+const b64uDec=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
+const throughStream=async(bytes,ts)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ts)).arrayBuffer());
+async function noteToFragment(text){const raw=new TextEncoder().encode(text);let best='0.'+b64uEnc(raw);if(window.CompressionStream){try{const z='1.'+b64uEnc(await throughStream(raw,new CompressionStream('deflate-raw')));if(z.length<best.length)best=z;}catch{}}return best;}
+async function noteFromFragment(v){const dot=v.indexOf('.'),kind=v.slice(0,dot),bytes=b64uDec(v.slice(dot+1));
+  if(kind==='1'){if(!window.DecompressionStream)throw new Error('This browser cannot unpack compressed notes. Update it, or ask the sender for a longer note link.');
+    // Stop unpacking at the note size limit: a crafted link could otherwise expand into gigabytes and crash the tab.
+    const rd=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),parts=[];let n=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;n+=value.length;if(n>NOTE_MAX_BYTES){await rd.cancel().catch(()=>{});throw new Error('This note link expands to more than 1 MB, so it was not opened.');}parts.push(value);}
+    return new TextDecoder().decode(await new Blob(parts).arrayBuffer());}
+  if(kind==='0')return new TextDecoder().decode(bytes);throw new Error('Unrecognised note link.');}
+function noteUrl(hashNote,magnet){const u=new URL('./redmarkshare.html',window.location.href);u.search='';u.hash='';if(magnet)u.searchParams.set('note',magnet);if(hashNote)u.hash='note='+hashNote;return u.href;}
+// Whole device pixels per module, sized to the box: a browser-scaled canvas blurs the module edges, especially on phones.
+function drawCrispQr(c,text,cssMax){const dpr=window.devicePixelRatio||1,n=QRCode.create(text,{errorCorrectionLevel:'L'}).modules.size+6,k=Math.max(2,Math.floor(cssMax*dpr/n));return new Promise((res,rej)=>QRCode.toCanvas(c,text,{scale:k,margin:3,errorCorrectionLevel:'L'},err=>{if(err)return rej(err);c.style.width=(c.width/dpr)+'px';c.style.height=(c.height/dpr)+'px';c.style.imageRendering='pixelated';res();}));}
+function showNoteQr(url){$('noteLink').value=url;$('noteCopyLink').disabled=false;$('noteFull').disabled=false;const box=$('noteQr');box.replaceChildren();if(!window.QRCode){box.textContent='QR generator failed to load. Copy the note link instead.';return;}const c=document.createElement('canvas');box.append(c);drawCrispQr(c,url,Math.min(460,Math.max(200,box.clientWidth-26))).catch(()=>{box.textContent='Could not draw this QR. Copy the note link instead.';});}
+function closeNoteFull(){const o=$('noteFullView');if(o)o.remove();}
+$('noteFull').addEventListener('click',()=>{const url=$('noteLink').value;if(!url||!window.QRCode)return;closeNoteFull();const o=document.createElement('div');o.id='noteFullView';o.className='qr-full';o.setAttribute('role','dialog');o.setAttribute('aria-label','Note QR, full screen');const c=document.createElement('canvas'),t=document.createElement('p');t.textContent='Hold this screen up to the other device’s camera. Tap anywhere to close.';o.append(c,t);document.body.append(o);drawCrispQr(c,url,Math.min(window.innerWidth,window.innerHeight-70)*0.92).catch(closeNoteFull);o.addEventListener('click',closeNoteFull);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNoteFull();});
+function stopNoteSeed(){if(noteSeedTorrent){cleanupTorrent(noteSeedTorrent);noteSeedTorrent=null;}$('noteStop').disabled=true;$('noteFull').disabled=true;}
+async function copyText(text,okId,okMsg,field){try{await navigator.clipboard.writeText(text);status(okId,okMsg,'ok');}catch{const f=$(field);f.focus();f.select();status(okId,'Clipboard unavailable here; the text is selected so you can copy it manually.','warn');}}
+$('notePaste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();if(!t){status('noteSendStatus','The clipboard has no text.','warn');return;}$('noteText').value=t;status('noteSendStatus','Pasted '+fmt(new TextEncoder().encode(t).length)+' from the clipboard. Tap Create note QR.','ok');}catch{status('noteSendStatus','This browser did not allow reading the clipboard. Paste into the box with Ctrl/Cmd+V instead.','warn');}});
+$('noteCreate').addEventListener('click',async()=>{
+  const text=$('noteText').value;if(!text.trim()){status('noteSendStatus','Type or paste a note first.','warn');return;}
+  if(new TextEncoder().encode(text).length>NOTE_MAX_BYTES){status('noteSendStatus','Notes are limited to 1 MB. Share longer text as a file above.','err');return;}
+  stopNoteSeed();$('noteLink').value='';$('noteCopyLink').disabled=true;
+  const direct=noteUrl(await noteToFragment(text));
+  if(direct.length<=NOTE_QR_MAX){showNoteQr(direct);status('noteSendStatus','Ready. The note is inside the QR itself, so the other device needs no connection to this one. Scan it, or send the note link.','ok');return;}
+  try{getClient();}catch(e){status('noteSendStatus',e.message,'err');return;}
+  $('noteQr').textContent='Too long to fit in a QR; preparing a peer-to-peer share…';
+  status('noteSendStatus','This note is too long to fit inside a QR, so it is shared peer-to-peer. Keep this tab open until it is received.');
+  let t;try{t=client.seed(new File([text],'redmark-note.txt',{type:'text/plain'}),{name:'redmark-note.txt',announce:trackers,...pieceStoreOpt()},()=>publish());}catch(e){status('noteSendStatus','Could not share the note: '+(e.message||e),'err');return;}
+  noteSeedTorrent=t;holdPieces(t);$('noteStop').disabled=false;
+  function publish(){if(noteSeedTorrent!==t||!t.magnetURI)return;showNoteQr(noteUrl('',t.magnetURI));status('noteSendStatus','Ready. Scan the QR on the other device. This note is sent peer-to-peer, so keep this tab open until it arrives.','ok');}
+  t.on('infoHash',publish);t.on('metadata',publish);t.on('ready',publish);
+  t.on('wire',()=>{if(noteSeedTorrent===t)status('noteSendStatus','Receiver connected; sending the note. Keep this tab open.','ok');});
+  t.on('error',err=>{if(noteSeedTorrent===t){status('noteSendStatus','Could not share the note: '+(err.message||err),'err');stopNoteSeed();}});
+});
+$('noteStop').addEventListener('click',()=>{stopNoteSeed();$('noteQr').textContent='Note sharing stopped.';status('noteSendStatus','You stopped sharing this note.','warn');});
+$('noteCopyLink').addEventListener('click',()=>copyText($('noteLink').value,'noteSendStatus','Note link copied. Send it through any channel; whoever opens it can read the note.','noteLink'));
+function showNote(text,how){$('noteOut').value=text;$('noteCopy').disabled=false;status('noteRecvStatus','Note received '+how+' ('+fmt(new TextEncoder().encode(text).length)+'). Tap Copy note.','ok');$('noteCard').scrollIntoView({behavior:'smooth',block:'start'});}
+function receiveNoteP2P(magnet){
+  try{getClient();}catch(e){status('noteRecvStatus',e.message,'err');return;}
+  if(noteDownload){cleanupTorrent(noteDownload);noteDownload=null;}
+  status('noteRecvStatus','Connecting to the sender to fetch the note…');
+  let t;try{t=client.add(magnet,{announce:trackers,...pieceStoreOpt()});}catch(e){status('noteRecvStatus','Could not start: '+(e.message||e),'err');return;}
+  noteDownload=t;holdPieces(t);
+  // A note link starts fetching as soon as it is opened, so refuse anything that is not one small file before downloading it.
+  // Checked on the declared size as soon as metadata arrives, and again (with the file count) when the torrent is ready,
+  // which is before WebTorrent requests any pieces.
+  const refuse=what=>{if(noteDownload!==t)return;noteDownload=null;cleanupTorrent(t);status('noteRecvStatus','This link points to '+what+', not a note, so nothing was downloaded. Use Receive a file only if you trust the sender.','err');};
+  t.once('metadata',()=>{if(t.length>NOTE_MAX_BYTES)refuse(fmt(t.length));});
+  t.once('ready',()=>{if(t.length>NOTE_MAX_BYTES)refuse(fmt(t.length));else if(t.files.length!==1)refuse(plural(t.files.length,'file'));});
+  const timer=setTimeout(()=>{if(noteDownload===t&&!t.numPeers)status('noteRecvStatus','Still looking for the sender after 25 seconds. Check that the sender page is open and still sharing the note. '+relayAdvice(),'warn');},25000);
+  t.on('done',async()=>{clearTimeout(timer);if(noteDownload!==t)return;try{const f=t.files[0];if(!f)throw new Error('The share contained no note.');if(f.length>NOTE_MAX_BYTES)throw new Error('This share is larger than a note; open it under Receive a file.');showNote(await (await f.blob()).text(),'peer-to-peer');}catch(e){status('noteRecvStatus',e.message,'err');}finally{noteDownload=null;cleanupTorrent(t);}});
+  t.on('error',err=>{clearTimeout(timer);if(noteDownload===t){noteDownload=null;status('noteRecvStatus','Could not fetch the note: '+(err.message||err),'err');}});
+}
+async function openNoteLink(raw){
+  let u;try{u=new URL(String(raw).trim(),window.location.href);}catch{status('noteRecvStatus','That is not a note link.','err');return;}
+  const inline=new URLSearchParams(u.hash.slice(1)).get('note'),magnet=u.searchParams.get('note');
+  if(inline){try{showNote(await noteFromFragment(inline),'from the QR');}catch(e){status('noteRecvStatus',e.message&&!/atob|decode/i.test(e.message)?e.message:'This note link is incomplete or damaged.','err');}return;}
+  if(magnet&&/^magnet:\?xt=urn:bt(ih|mh):/i.test(magnet)){$('noteLinkIn').value=u.href;receiveNoteP2P(magnet);return;}
+  status('noteRecvStatus','That is not a RedmarkShare note link. File share links go in “Receive a file” above.','err');
+}
+$('noteOpen').addEventListener('click',()=>{const v=$('noteLinkIn').value.trim();if(!v){status('noteRecvStatus','Paste a note link first.','warn');return;}openNoteLink(v);});
+$('noteCopy').addEventListener('click',()=>copyText($('noteOut').value,'noteRecvStatus','Note copied to the clipboard.','noteOut'));
+async function stopNoteScan(){noteScanActive=false;if(noteScanFrame)cancelAnimationFrame(noteScanFrame);noteScanFrame=null;if(noteStream){noteStream.getTracks().forEach(t=>t.stop());noteStream=null;}$('noteCamera').srcObject=null;$('noteCamera').style.display='none';$('noteScan').disabled=false;$('noteScanStop').disabled=true;}
+$('noteScanStop').addEventListener('click',stopNoteScan);
+$('noteScan').addEventListener('click',async()=>{
+  try{const readQr=await makeQrReader();noteStream=await navigator.mediaDevices.getUserMedia(CAMERA);
+    const v=$('noteCamera');v.srcObject=noteStream;v.style.display='block';await v.play();noteScanActive=true;$('noteScan').disabled=true;$('noteScanStop').disabled=false;status('noteRecvStatus','Point the camera at the note QR.','warn');
+    const scanStart=Date.now();let tipShown=false;
+    const tick=async()=>{if(!noteScanActive)return;if(!tipShown&&Date.now()-scanStart>10000){tipShown=true;status('noteRecvStatus',SCAN_TIP,'warn');}try{const val=await readQr(v);if(val&&isNoteLink(val)){await stopNoteScan();openNoteLink(val);return;}if(val&&isFileLink(val)){await stopNoteScan();status('noteRecvStatus','That QR is a file share; it is receiving under Receive a file above.','ok');$('magnetIn').value=val;startReceive();$('magnetIn').scrollIntoView({behavior:'smooth',block:'center'});return;}}catch{}noteScanFrame=requestAnimationFrame(tick);};tick();
+  }catch(e){await stopNoteScan();status('noteRecvStatus',/QR decoder/.test(e.message||'')?e.message:'Could not access the camera. Check the browser permission, or paste the note link. '+(e.message||''),'err');}
+});
+window.addEventListener('pagehide',stopNoteScan);
+// Opened from a note QR/link: show it, then drop the note from the address bar and history.
+{const p=new URLSearchParams(window.location.search),h=new URLSearchParams(window.location.hash.slice(1));
+ if(h.get('note')||p.get('note')){const raw=window.location.href;history.replaceState(null,'',window.location.pathname);storeCheck.then(()=>openNoteLink(raw));}}
 window.addEventListener('pagehide',()=>{stopCamera();if(client){try{client.destroy();}catch{}}});
 </script>
 <!--EXT-SCRIPT--><script>
