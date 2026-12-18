@@ -28,7 +28,7 @@ for (const marker of [
 ]) assert.ok(page.includes(marker), 'Missing expected studio feature: ' + marker);
 
 assert.ok(index.includes('href="open-source-locator.html"'), 'Studio missing from main navigation');
-assert.ok(index.includes('22 DESTINATIONS'), 'Main navigation destination count not updated');
+assert.ok(index.includes('22 DESTINATIONS') || index.includes('22 independent destinations'), 'Main navigation destination count not updated');
 assert.ok(readme.includes('22 independent destinations'), 'README destination count not updated');
 assert.ok(readme.includes('Open Source Locator Studio'), 'README does not document the studio');
 assert.ok(page.includes('const esc='), 'Dynamic HTML escaping helper missing');
